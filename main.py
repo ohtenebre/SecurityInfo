@@ -5,6 +5,7 @@ import gamal_cypher
 import crypto_utils
 import rsa_cypher
 import vernam_cypher
+import podpisrsa
 
 ## Лаба 1
 # res, a, x, p = math_core.fast_pow(mode="random")
@@ -61,9 +62,14 @@ import vernam_cypher
 
 ## Лаба 7
 
-key = vernam_cypher.vernam_encrypt_file(
-    "files/kitty.png", "files/encr_kitty.png", mode="dh"
-)
-vernam_cypher.vernam_decrypt_file(
-    "files/encr_kitty.png", "files/restored_kitty.png", key
-)
+# key = vernam_cypher.vernam_encrypt_file(
+#     "files/kitty.png", "files/encr_kitty.png", mode="dh"
+# )
+# vernam_cypher.vernam_decrypt_file(
+#     "files/encr_kitty.png", "files/restored_kitty.png", key
+# )
+
+## Лаба 8
+N, d = podpisrsa.podpisat("files/kitty.png")
+res = podpisrsa.proverka_podpisi("files/kitty.png", "files/podpis.sig", N, d)
+print(res)

@@ -2,10 +2,6 @@ import numpy as np
 from math_core import fast_pow, gcd
 from crypto_utils import generate_prime
 
-import numpy as np
-from math_core import fast_pow, gcd
-from crypto_utils import generate_prime
-
 
 def generate_rsa_keys(p=None, q=None, d=None, mode="random"):
     if mode == "manual":

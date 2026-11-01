@@ -6,6 +6,9 @@ import crypto_utils
 import rsa_cypher
 import vernam_cypher
 import podpisrsa
+import podpisgamal
+import podpisgost
+import podpisfips
 
 ## Лаба 1
 # res, a, x, p = math_core.fast_pow(mode="random")
@@ -70,6 +73,22 @@ import podpisrsa
 # )
 
 ## Лаба 8
-N, d = podpisrsa.podpisat("files/kitty.png")
-res = podpisrsa.proverka_podpisi("files/kitty.png", "files/podpis.sig", N, d)
+# N, d = podpisrsa.podpisat("files/kitty.png")
+# res = podpisrsa.proverka_podpisi("files/kitty.png", "files/podpis.sig", N, d)
+# print(res)
+
+## Лаба 9
+# p = crypto_utils.generate_prime(low=300, high=10000)
+# g, d_B = podpisgamal.podpisat("files/kitty.png", p)
+# res = podpisgamal.proverka_podpisi("files/kitty.png", "files/podpis.sig", p, g, d_B)
+# print(res)
+
+## Лаба 10
+# p, q, a, y = podpisgost.podpisat("files/kitty.png")
+# res = podpisgost.proverka_podpisi("files/kitty.png", "files/podpis.sig", p, q, a, y)
+# print(res)
+
+## Лаба 11
+p, q, a, y = podpisfips.podpisat("files/kitty.png")
+res = podpisfips.proverka_podpisi("files/kitty.png", "files/podpis.sig", p, q, a, y)
 print(res)
